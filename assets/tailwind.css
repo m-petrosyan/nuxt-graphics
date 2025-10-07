@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body, #__nuxt {
+    height: 100%;
+}
+
+body {
+    background-color: #f9fafb;
+    color: #111827;
+}
+
+.dark body {
+    background-color: #030712;
+    color: #f3f4f6;
+}
+
+.dark input[type="date"],
+.dark input[type="datetime-local"],
+.dark input[type="time"] {
+    color-scheme: dark;
+}
+
+.dark input[type="date"]::-webkit-calendar-picker-indicator,
+.dark input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+    filter: invert(1) brightness(1.6) contrast(1.1);
+    opacity: 1;
+}
+
+.date-input {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    border-radius: 0.375rem;
+    border: 1px solid #d1d5db;
+    background-color: #ffffff;
+    color: #111827;
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+    transition-duration: 150ms;
+}
+
+.date-input::placeholder {
+    color: #9ca3af;
+}
+
+.date-input:focus {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    ring: 2px;
+    --tw-ring-color: rgb(99 102 241 / 0.4);
+    border-color: rgb(99 102 241);
+}
+
+.date-input::-webkit-calendar-picker-indicator {
+    opacity: 0.8;
+}
+
+.date-input:hover::-webkit-calendar-picker-indicator {
+    opacity: 1;
+}
+
+.dark .el-date-editor,
+.dark .el-date-editor.el-input,
+.dark .el-input__wrapper {
+    background-color: #111827;
+    color: #f3f4f6;
+}
+
+.dark .el-input__inner {
+    background-color: transparent;
+    color: #f3f4f6;
+}
+
+.dark .el-input__inner::placeholder {
+    color: #6b7280;
+}
+
+.dark .el-input__wrapper {
+    box-shadow: inset 0 0 0 1px #374151 !important;
+}
+
+.dark .el-input__wrapper.is-focus,
+.dark .el-input__wrapper.is-focus:hover {
+    box-shadow: inset 0 0 0 2px rgb(99 102 241 / 0.4) !important;
+}
+
+.dark .el-picker__popper,
+.dark .el-picker-panel,
+.dark .el-time-panel {
+    background-color: #111827;
+    color: #f3f4f6;
+    border: 1px solid #374151;
+}
+
+.dark .el-picker-panel__footer,
+.dark .el-time-panel__footer,
+.dark .el-picker-panel__content {
+    border-color: #374151;
+}
+
+.dark .el-input__icon,
+.dark .el-input__suffix-inner,
+.dark .el-icon {
+    color: #d1d5db;
+}
+
+.dark .el-picker-panel .el-date-table td.available:hover,
+.dark .el-picker-panel .el-date-table td:hover,
+.dark .el-picker-panel .el-date-table-cell:hover .el-date-table-cell__text {
+    background-color: #1f2937;
+    color: #f3f4f6;
+}
+
+.dark .el-picker-panel .el-date-table td.in-range .el-date-table-cell {
+    background-color: #1f2937;
+    color: #f3f4f6;
+}
+
+.dark .el-picker-panel .el-date-table td.in-range:hover .el-date-table-cell {
+    background-color: #1f2937;
+    color: #f3f4f6;
+}
+
+.dark .el-picker-panel .el-date-table .el-date-table-cell.in-range .el-date-table-cell__text {
+    background-color: #1f2937;
+    color: #f3f4f6;
+}
+
+.dark .el-segmented {
+    background-color: #111827;
+    color: #f3f4f6;
+    border: 1px solid #374151;
+    border-radius: 0.375rem;
+}
+
+.dark .el-segmented__group {
+    background-color: transparent;
+}
+
+.dark .el-segmented__item {
+    color: #d1d5db;
+}
+
+.dark .el-segmented__item:hover {
+    background-color: #1f2937;
+    color: #f3f4f6;
+}
+
+.dark .el-segmented__item.is-selected,
+.dark .el-segmented__item.is-checked {
+    background-color: #1f2937;
+    color: #ffffff;
+}
+
+.dark .el-segmented__thumb {
+    background-color: #1f2937;
+}
+
+#chartjs-tooltip {
+    font-size: 12px;
+}
