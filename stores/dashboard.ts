@@ -82,7 +82,7 @@ export const useDashboardStore = defineStore('dashboard', () => {
                 rangeEnd = today.clone().endOf('day');
                 break;
             case 'month':
-                rangeStart = today.clone().startOf('month');
+                rangeStart = today.clone().subtract(30, 'days');
                 rangeEnd = today.clone().endOf('day');
                 break;
             case 'custom':

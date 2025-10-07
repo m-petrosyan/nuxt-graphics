@@ -37,6 +37,7 @@ function onRangeChange(val: [Date, Date] | null) {
     <el-segmented v-model="selected" :options="options" @change="onPresetChange"/>
     <client-only>
       <el-date-picker
+          v-if="selected === 'custom'"
           v-model="range"
           type="daterange"
           range-separator="-"
