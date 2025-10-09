@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {ref} from 'vue'
+import {ref, watch} from 'vue'
 import moment from 'moment'
 import type {PeriodPreset} from '@/stores/dashboard'
 
@@ -15,26 +15,25 @@ const options = [
 const selected = ref<PeriodPreset>('week')
 const range = ref<[Date, Date] | null>(null)
 
-function onPresetChange(val: PeriodPreset) {
-  console.log(val)
+watch(selected, (val) => {
   emit('preset', val)
-}
+  if (val !== 'custom') {
+    range.value = null
+  }
+})
 
-function onRangeChange(val: [Date, Date] | null) {
-  if (!val) return
+watch(range, (val) => {
+  if (!val || !val[0] || !val[1]) return
   const [start, end] = val
-
-
   const s = moment(start).format('YYYY-MM-DD')
   const e = moment(end).format('YYYY-MM-DD')
-  console.log(s, e)
   emit('range', [s, e])
-}
+})
 </script>
 
 <template>
   <div class="flex items-center gap-4 date-filters">
-    <el-segmented v-model="selected" :options="options" @change="onPresetChange"/>
+    <el-segmented v-model="selected" :options="options"/>
     <client-only>
       <el-date-picker
           v-if="selected === 'custom'"
@@ -43,9 +42,7 @@ function onRangeChange(val: [Date, Date] | null) {
           range-separator="-"
           start-placeholder="Начальная дата"
           end-placeholder="Конечная дата"
-          @change="onRangeChange"
       />
     </client-only>
   </div>
 </template>
-
